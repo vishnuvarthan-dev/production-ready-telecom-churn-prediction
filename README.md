@@ -16,7 +16,7 @@ Preprocessing is fitted inside a scikit-learn Pipeline on the training partition
 
 ## Quickstart (Windows PowerShell)
 ```powershell
-py -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python src/train.py --data data/WA_Fn-UseC_-Telco-Customer-Churn.csv
@@ -30,9 +30,32 @@ uvicorn serving.app:app --reload
 ```
 Open `http://127.0.0.1:8000/docs`. Endpoints: `GET /health`, `POST /predict`.
 
-Example:
+Example (Windows PowerShell):
+
 ```powershell
-curl -X POST "http://127.0.0.1:8000/predict" -H "Content-Type: application/json" -d "{"gender":"Female","SeniorCitizen":0,"Partner":"Yes","Dependents":"No","tenure":12,"PhoneService":"Yes","MultipleLines":"No","InternetService":"DSL","OnlineSecurity":"No","OnlineBackup":"Yes","DeviceProtection":"No","TechSupport":"No","StreamingTV":"No","StreamingMovies":"No","Contract":"Month-to-month","PaperlessBilling":"Yes","PaymentMethod":"Electronic check","MonthlyCharges":75,"TotalCharges":900}"
+$body = @{
+    gender = "Female"
+    SeniorCitizen = 0
+    Partner = "Yes"
+    Dependents = "No"
+    tenure = 12
+    PhoneService = "Yes"
+    MultipleLines = "No"
+    InternetService = "DSL"
+    OnlineSecurity = "No"
+    OnlineBackup = "Yes"
+    DeviceProtection = "No"
+    TechSupport = "No"
+    StreamingTV = "No"
+    StreamingMovies = "No"
+    Contract = "Month-to-month"
+    PaperlessBilling = "Yes"
+    PaymentMethod = "Electronic check"
+    MonthlyCharges = 75
+    TotalCharges = 900
+} | ConvertTo-Json
+
+Invoke-RestMethod -Uri "http://127.0.0.1:8000/predict" -Method Post -ContentType "application/json" -Body $body
 ```
 
 ## Batch scoring
