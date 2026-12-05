@@ -1,0 +1,89 @@
+{
+  "dataset_rows": 7043,
+  "feature_count": 19,
+  "train_rows": 4930,
+  "validation_rows": 1056,
+  "test_rows": 1057,
+  "churn_rate": 0.2653698707936959,
+  "validation_metrics": {
+    "dummy": {
+      "threshold": 0.5,
+      "accuracy": 0.7348484848484849,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "pr_auc": 0.26515151515151514,
+      "roc_auc": 0.5,
+      "confusion_matrix": [
+        [
+          776,
+          0
+        ],
+        [
+          280,
+          0
+        ]
+      ]
+    },
+    "logistic_regression": {
+      "threshold": 0.5,
+      "accuracy": 0.7395833333333334,
+      "precision": 0.5055432372505543,
+      "recall": 0.8142857142857143,
+      "f1": 0.6238030095759234,
+      "pr_auc": 0.630758973014558,
+      "roc_auc": 0.8446773748159058,
+      "confusion_matrix": [
+        [
+          553,
+          223
+        ],
+        [
+          52,
+          228
+        ]
+      ]
+    },
+    "random_forest": {
+      "threshold": 0.5,
+      "accuracy": 0.7774621212121212,
+      "precision": 0.5700934579439252,
+      "recall": 0.6535714285714286,
+      "f1": 0.6089850249584027,
+      "pr_auc": 0.6085393171849218,
+      "roc_auc": 0.8306954160530191,
+      "confusion_matrix": [
+        [
+          638,
+          138
+        ],
+        [
+          97,
+          183
+        ]
+      ]
+    }
+  },
+  "selected_model": "logistic_regression",
+  "selected_threshold": 0.54,
+  "test_metrics": {
+    "threshold": 0.54,
+    "accuracy": 0.7625354777672658,
+    "precision": 0.5384615384615384,
+    "recall": 0.7473309608540926,
+    "f1": 0.6259314456035767,
+    "pr_auc": 0.6586153703128842,
+    "roc_auc": 0.8446270682760392,
+    "confusion_matrix": [
+      [
+        596,
+        180
+      ],
+      [
+        71,
+        210
+      ]
+    ]
+  },
+  "split_strategy": "Stratified random 70/15/15; snapshot dataset has no reliable event timestamp."
+}
