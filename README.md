@@ -17,6 +17,7 @@ Preprocessing is fitted inside a scikit-learn Pipeline on the training partition
 ## Quickstart (Windows PowerShell)
 ```powershell
 python -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python src/train.py --data data/WA_Fn-UseC_-Telco-Customer-Churn.csv
